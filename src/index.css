@@ -1,0 +1,47 @@
+/* ── Global resets & design tokens ────────────────────────────────────────── */
+/* NOTE: Poppins is loaded via <link> in index.html (faster, non-blocking) — no @import needed here */
+@import url('https://fonts.cdnfonts.com/css/bagind');
+
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+img  { display: block; }
+button { font-family: 'Poppins', sans-serif; cursor: pointer; border: none; background: none; }
+a { text-decoration: none; color: inherit; }
+
+:root {
+  --navy:   #071527;
+  --teal:   #0e9aaa;
+  --teald:  #0b7d8c;
+  --tealb:  #12c8d8;
+  --amber:  #f5a623;
+  --amber-d:#d4891a;
+  --cream:  #f0ece2;
+  --c80:    rgba(240,236,226,.80);
+  --c60:    rgba(240,236,226,.60);
+  --c40:    rgba(240,236,226,.40);
+  --c20:    rgba(240,236,226,.20);
+  --c12:    rgba(240,236,226,.12);
+  --c05:    rgba(240,236,226,.05);
+  --tgl:    rgba(14,154,170,.15);
+  --tgl2:   rgba(14,154,170,.07);
+  --bt:     rgba(14,154,170,.22);
+  --bc:     rgba(240,236,226,.10);
+  --ease:   cubic-bezier(.4,0,.2,1);
+  --bagind: 'Bagind', serif;
+  --bot-h:  52px;
+  --r-sm:   2px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--navy);
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}

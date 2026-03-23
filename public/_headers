@@ -1,0 +1,22 @@
+# Netlify security headers — applied to every response
+/*
+  # Prevent clickjacking via iframe embedding
+  X-Frame-Options: DENY
+
+  # Block MIME-type sniffing attacks
+  X-Content-Type-Options: nosniff
+
+  # Don't leak full referrer URL to third-party sites
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Restrict browser API access
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+  # Content Security Policy
+  # - Scripts: self + EmailJS CDN (unused now but kept for fallback) + FontAwesome
+  # - Styles: self + inline (needed by Leaflet/component CSS) + Google Fonts + FontAwesome
+  # - Images: self + data URIs + any HTTPS (destination/map images from multiple CDNs)
+  # - Fonts: self + Google Fonts static
+  # - Connect: self + EmailJS API
+  # - Frames: none
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https://api.emailjs.com; frame-src 'none'; object-src 'none';

@@ -1,0 +1,258 @@
+/* ═══════════════════════════════════════════════
+   Testimonials.module.css  —  Section 6
+   Reviews: score bar + platform trust + carousel
+═══════════════════════════════════════════════ */
+
+/* ── Section shell ───────────────────────────── */
+.sec {
+  background: #fff;
+  padding: clamp(5rem,8vw,8.5rem) 0 clamp(4rem,7vw,7.5rem);
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow: hidden;
+}
+.sec::before {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle,rgba(14,154,170,.065) 1px,transparent 1px);
+  background-size: 36px 36px;
+}
+.sec::after {
+  content: '';
+  position: absolute; top: -200px; left: -200px;
+  width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle,rgba(14,154,170,.055) 0%,transparent 65%);
+  pointer-events: none;
+}
+.secGlow2 {
+  position: absolute; bottom: -160px; right: -160px;
+  width: 580px; height: 580px; border-radius: 50%;
+  background: radial-gradient(circle,rgba(245,166,35,.042) 0%,transparent 65%);
+  pointer-events: none;
+}
+.wrap {
+  max-width: 1240px; margin: 0 auto;
+  padding: 0 clamp(1.5rem,4vw,3.5rem);
+  position: relative; z-index: 1;
+}
+
+/* ── Header ──────────────────────────────────── */
+.head { text-align: center; margin-bottom: clamp(2.8rem,4.5vw,4.5rem); animation: upFade .8s .05s both; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: .58rem; font-weight: 600; letter-spacing: .26em;
+  text-transform: uppercase; color: #0e9aaa; margin-bottom: 1.2rem;
+}
+.kicker::before { content:''; width: 26px; height: 1.5px; background: currentColor; border-radius: 2px; flex-shrink: 0; }
+.kickerGem {
+  width: 6px; height: 6px; background: #f5a623;
+  transform: rotate(45deg); flex-shrink: 0; border-radius: 1.5px;
+  animation: gemSpin 6s linear infinite;
+}
+@keyframes gemSpin { to { transform: rotate(calc(45deg + 360deg)); } }
+
+.title {
+  font-family: 'Bagind', serif; font-weight: 400; line-height: 1.0;
+  font-size: clamp(2.6rem,5vw,5rem); color: #071527; letter-spacing: -.01em;
+}
+.titleTeal { color: #0e9aaa; display: inline-block; }
+
+/* Decorative rule */
+.rule { display: flex; align-items: center; justify-content: center; gap: .85rem; margin: 1.1rem auto .95rem; width: fit-content; }
+.ruleLine { width: 60px; height: 1px; background: linear-gradient(90deg,transparent,#cdd5e0); }
+.ruleLineR { background: linear-gradient(90deg,#cdd5e0,transparent); }
+.ruleDiamond { width: 7px; height: 7px; background: #0e9aaa; transform: rotate(45deg); border-radius: 1.5px; opacity: .55; }
+.ruleDot { width: 4px; height: 4px; background: #f5a623; border-radius: 50%; opacity: .7; }
+
+.sub { font-size: .84rem; font-weight: 300; color: #5a6a7d; line-height: 1.9; margin: 0 auto; max-width: 460px; }
+.headBadges { display: flex; align-items: center; justify-content: center; gap: .55rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.headBadge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #faf8f4; border: 1px solid #e8ecf1; border-radius: 100px;
+  padding: 5px 14px 5px 10px; font-size: .6rem; font-weight: 500; color: #5a6a7d;
+  transition: border-color .22s, background .22s, transform .2s;
+}
+.headBadge:hover { border-color: rgba(14,154,170,.32); background: #e8f7f9; transform: translateY(-2px); }
+.headBadgeDot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Score bar ───────────────────────────────── */
+.scoreBar {
+  display: flex; align-items: center; justify-content: center;
+  gap: clamp(2rem,5vw,5rem); flex-wrap: wrap;
+  background: #faf8f4; border: 1px solid #e8ecf1; border-radius: 5px;
+  padding: clamp(1.6rem,2.5vw,2.2rem) clamp(1.8rem,4vw,3.5rem);
+  margin-bottom: clamp(1.8rem,3vw,2.8rem);
+  animation: upFade .8s .18s both;
+}
+.sbMain { text-align: center; }
+.sbNum { font-family: 'Bagind', serif; font-size: clamp(3.8rem,5.5vw,5.2rem); font-weight: 400; color: #071527; line-height: 1; }
+.sbOut { font-size: .66rem; font-weight: 500; color: #8a9aad; margin-top: .2rem; }
+.sbStars { display: flex; gap: 3px; justify-content: center; margin-top: .45rem; }
+.sbStars i { font-size: .75rem; color: #f5a623; }
+.sbCt { font-size: .62rem; color: #8a9aad; margin-top: .25rem; }
+.sbSep { width: 1px; height: 70px; background: #cdd5e0; flex-shrink: 0; }
+.sbBars { display: flex; flex-direction: column; gap: .48rem; min-width: 200px; }
+.sbRow { display: flex; align-items: center; gap: .7rem; }
+.sbLbl { font-size: .6rem; font-weight: 600; color: #5a6a7d; width: 24px; text-align: right; flex-shrink: 0; }
+.sbTrack { flex: 1; height: 6px; background: #cdd5e0; border-radius: 6px; overflow: hidden; }
+.sbFill { height: 100%; border-radius: 6px; background: #f5a623; }
+.sbFillLow { background: #d0d8e4; }
+.sbCt2 { font-size: .58rem; color: #8a9aad; width: 22px; flex-shrink: 0; }
+.sbStats { display: flex; flex-direction: column; gap: .65rem; }
+.sbSv { display: flex; align-items: center; gap: .75rem; }
+.sbSvN { font-family: 'Bagind', serif; font-size: 1.5rem; color: #071527; line-height: 1; min-width: 54px; }
+.sbSvL { font-size: .66rem; color: #5a6a7d; line-height: 1.4; }
+
+/* ── Platform trust block ────────────────────── */
+.trustBlock {
+  display: flex; align-items: stretch; justify-content: center;
+  background: #faf8f4; border: 1px solid #e8ecf1; border-radius: 5px;
+  overflow: hidden; margin-bottom: clamp(2.2rem,3.5vw,3.2rem);
+  animation: upFade .8s .26s both;
+}
+.trustSep { width: 1px; background: #e8ecf1; flex-shrink: 0; align-self: stretch; }
+.trustCard {
+  flex: 1; display: flex; align-items: center; gap: 1rem;
+  padding: clamp(1rem,2vw,1.4rem) clamp(1.2rem,2.5vw,2rem);
+  transition: background .22s; min-width: 0;
+}
+.trustCard:hover { background: #fff; }
+.trustLogo {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 1.25rem; border: 1px solid #e8ecf1;
+  transition: transform .22s, box-shadow .22s;
+  overflow: hidden;
+}
+.trustLogo svg { width: 22px; height: 22px; }
+.trustCard:hover .trustLogo { transform: scale(1.08); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
+.trustInfo { flex: 1; min-width: 0; }
+.trustName { font-size: .7rem; font-weight: 600; color: #071527; display: flex; align-items: center; gap: 5px; margin-bottom: .22rem; }
+.trustVerified {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: .48rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: #fff; background: #2db87d; border-radius: 100px; padding: 2px 6px; line-height: 1;
+}
+.trustVerified i { font-size: .48rem; }
+.trustStars { display: flex; align-items: center; gap: 3px; margin-bottom: .18rem; }
+.trustStars i { font-size: .62rem; color: #f5a623; }
+.trustBottom { display: flex; align-items: center; gap: .45rem; }
+.trustScore { font-family: 'Bagind', serif; font-size: 1.15rem; color: #071527; line-height: 1; }
+.trustCount { font-size: .58rem; color: #8a9aad; line-height: 1.3; }
+.trustLabel {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .35rem; padding: clamp(1rem,2vw,1.4rem) clamp(.8rem,1.5vw,1.2rem);
+  border-right: 1px solid #e8ecf1; flex-shrink: 0;
+}
+.trustLabelTxt {
+  font-size: .5rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: #8a9aad; writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg);
+}
+.trustLabelDots { display: flex; flex-direction: column; gap: 4px; }
+.trustLabelDot { width: 5px; height: 5px; border-radius: 50%; opacity: .5; }
+
+/* ── Carousel ────────────────────────────────── */
+.carouselOuter {
+  position: relative;
+  mask-image: linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%);
+  -webkit-mask-image: linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%);
+  margin: 0 -.5rem; padding: .6rem .5rem 1rem;
+  overflow: hidden;
+  animation: upFade .8s .34s both;
+}
+.track {
+  display: flex; gap: 24px;
+  transition: transform .52s cubic-bezier(.4,0,.2,1);
+  will-change: transform; width: max-content;
+}
+.slide { flex-shrink: 0; width: 380px; display: flex; }
+
+/* ── Review card ─────────────────────────────── */
+.card {
+  background: #fff; border: 1px solid #e8ecf1; border-radius: 6px;
+  padding: clamp(1.5rem,2vw,2rem) clamp(1.4rem,2vw,1.9rem);
+  box-shadow: 0 2px 16px rgba(7,21,39,.05);
+  display: flex; flex-direction: column; width: 100%;
+  position: relative; overflow: hidden;
+  transition: transform .32s, box-shadow .32s, border-color .32s;
+}
+.card:hover { transform: translateY(-7px); box-shadow: 0 24px 56px rgba(7,21,39,.10); }
+.cardWm {
+  position: absolute; top: .6rem; right: 1.1rem;
+  font-family: Georgia, serif; font-size: 7rem; line-height: 1;
+  color: rgba(14,154,170,.055); pointer-events: none; user-select: none;
+}
+.cardTop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.stars { display: flex; gap: 2px; }
+.stars i { font-size: .7rem; color: #f5a623; }
+.flag { font-size: 1.15rem; line-height: 1; }
+.quote {
+  font-size: .82rem; font-weight: 300; color: #071527;
+  line-height: 1.85; font-style: italic; flex: 1; margin-bottom: 1.1rem;
+}
+.quoteMark {
+  font-family: 'Bagind', serif; font-style: normal;
+  font-size: 3.2rem; line-height: 0; vertical-align: -.58em;
+  color: #0e9aaa; margin-right: .06em;
+}
+.tourTag {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #e8f7f9; border: 1px solid rgba(14,154,170,.18);
+  border-radius: 100px; padding: 4px 12px;
+  font-size: .58rem; font-weight: 600; color: #0e9aaa;
+  margin-bottom: 1.1rem; width: fit-content;
+}
+.tourTag i { font-size: .52rem; }
+.divider { height: 1px; background: #e8ecf1; margin-bottom: 1.1rem; }
+.author { display: flex; align-items: center; gap: .85rem; }
+.avIc {
+  width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bagind', serif; font-size: 1.05rem; color: #fff;
+}
+.authorName { font-family: 'Bagind', serif; font-size: 1rem; font-weight: 400; color: #071527; line-height: 1.2; }
+.authorMeta { font-size: .6rem; color: #8a9aad; margin-top: 3px; display: flex; align-items: center; gap: 5px; }
+.authorMeta i { font-size: .58rem; }
+
+/* ── Nav ─────────────────────────────────────── */
+.nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: clamp(1.8rem,3vw,2.8rem); animation: upFade .8s .42s both; }
+.dots { display: flex; gap: 6px; align-items: center; }
+.dot {
+  height: 7px; border-radius: 4px; background: #cdd5e0;
+  border: none; padding: 0; cursor: pointer;
+  transition: width .35s cubic-bezier(.34,1.56,.64,1), background .28s;
+}
+.dotActive { background: #0e9aaa; }
+.arr {
+  width: 28px; height: 28px; aspect-ratio: 1;
+  border-radius: 50%; border: 1.5px solid #cdd5e0; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  color: #8a9aad; font-size: .8rem; cursor: pointer;
+  padding: 0; flex-shrink: 0;
+  transition: border-color .22s, color .22s, background .22s, transform .2s;
+}
+.arr:hover { background: #0e9aaa; color: #fff; border-color: #0e9aaa; }
+.arr:active { transform: scale(.92); }
+
+/* ── Animations ──────────────────────────────── */
+@keyframes upFade { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+/* ── Responsive ──────────────────────────────── */
+@media (max-width: 860px) {
+  .scoreBar { flex-direction: column; align-items: center; gap: 1.6rem; }
+  .sbSep    { display: none; }
+  .sbBars   { min-width: 240px; }
+  .sbStats  { display: none; }
+  .trustBlock { flex-direction: column; }
+  .trustSep   { width: auto; height: 1px; }
+  .trustLabel { flex-direction: row; border-right: none; border-bottom: 1px solid #e8ecf1; padding: .85rem 1.2rem; }
+  .trustLabelTxt  { writing-mode: horizontal-tb; transform: none; }
+  .trustLabelDots { flex-direction: row; }
+}
+@media (max-width: 540px) {
+  .dots { display: none; }
+  .trustLabel { display: none; }
+  .trustCard  { gap: .75rem; padding: .9rem 1rem; }
+  .trustLogo  { width: 38px; height: 38px; font-size: 1.05rem; }
+}

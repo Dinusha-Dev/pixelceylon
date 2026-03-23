@@ -1,0 +1,41 @@
+FILE:undefined
+ 38:10 ERR [no-unused-vars] 'animKey' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u.
+FILE:undefined
+ 34:11 ERR [no-unused-vars] 'revealClasses' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u.
+FILE:undefined
+ 1:20 ERR [no-unused-vars] 'useRef' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+ 1:28 ERR [no-unused-vars] 'useEffect' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+FILE:undefined
+ 162:42 ERR [react-hooks/immutability] Error: Cannot access variable before it is declared
+
+`go` is accessed before it is declared, which prevents the earlier 
+FILE:undefined
+ 319:47 ERR [react-hooks/refs] Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be ac
+FILE:undefined
+ 101:5 ERR [react-hooks/immutability] Error: Cannot access variable before it is declared
+
+`resetAuto` is accessed before it is declared, which prevents the e
+ 120:5 ERR [react-hooks/immutability] Error: Cannot access variable before it is declared
+
+`kickTimer` is accessed before it is declared, which prevents the e
+FILE:undefined
+ 100:21 ERR [react-hooks/set-state-in-effect] Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchroniz
+ 139:36 ERR [no-undef] 'isActive' is not defined.
+ 144:36 ERR [no-undef] 'isActive' is not defined.
+ 149:36 ERR [no-undef] 'isActive' is not defined.
+ 186:36 ERR [no-undef] 'isActive' is not defined.
+ 216:36 ERR [no-undef] 'isActive' is not defined.
+ 244:36 ERR [no-undef] 'isActive' is not defined.
+FILE:undefined
+ 154:24 ERR [react-hooks/refs] Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be ac
+FILE:undefined
+ 313:9 ERR [no-unused-vars] 'isVisible' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u.
+FILE:undefined
+ 110:36 ERR [no-unused-vars] '_' is defined but never used.
+ 110:39 ERR [no-empty] Empty block statement.
